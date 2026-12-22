@@ -1,0 +1,33 @@
+# Revision history for Future-IO-Routine
+
+0.002000 - Unreleased
+
+  - License the entire distribution under the same terms as Perl 5.
+  - Preserve pending messages when only on_eof is configured. Finish
+    notifying receivers and draining output even if an EOF callback dies.
+  - Keep the read descriptor open through backend watch removal. Check
+    for waitpid only when preparing a process backend.
+  - Add file progress, SQLite transaction and three-worker pipeline
+    examples, plus guidance for bounded writes and shutdown deadlines.
+  - Port Channel construction, codecs, callbacks and Routine channel
+    wiring from IO-Async 0.805. Support multiple fork channels, direct
+    worker links and exit callbacks.
+    A forked Routine defaults to no channels and returns an exit code.
+    Supply channels_in and channels_out to exchange messages. Use
+    Channel send, recv and close. Parent EOF fails recv with category eof.
+  - Use Channel encode and send_encoded to share a snapshot between
+    workers using the same codec. Use the IO::Async::Channel wire format.
+  - Join input close, output drain and process exit under one shutdown
+    Future. Only unfinished cleanup that loses its owner uses retain.
+  - Start a named module function with fork or a fresh Perl interpreter
+    using spawn. Both models keep standard output separate from messages.
+  - Apply ordered env and chdir steps in forked workers before running
+    the callback or loading a named module.
+  - Keep only standard streams, worker channels and handles in keep_fds.
+  - Separate input close, output EOF and process exit. Drain unread
+    output during stop and report transport and worker failures.
+  - Let callers observe cleanup through LaunchError when launch fails
+    after the backend has registered the child PID.
+  - Prefer Sereal when both modules work and fall back to Storable.
+  - Limit encoded payloads to 16 MiB by default. Reserve top-level
+    undef for the end of a stream.
